@@ -18,6 +18,26 @@ Sign in at `/admin`. Add, edit, publish, unpublish, reorder, and delete projects
 
 The CMS uses regular PHP form submissions, password verification, signed HttpOnly cookies, and a signed form token. Never put server credentials in public files.
 
+## Portfolio API and Postman
+
+The PHP app exposes a versioned JSON API. Import [`postman/Kevin-Librero-Portfolio-API.postman_collection.json`](postman/Kevin-Librero-Portfolio-API.postman_collection.json) into Postman. Start the local PHP server as above, keep `baseUrl` set to `http://127.0.0.1:8000`, then enter the CMS username and password in the collection variables for the CMS requests.
+
+| Method | Endpoint | Access | Purpose |
+| --- | --- | --- | --- |
+| GET | `/api/v1/health` | Public | API and storage status |
+| GET | `/api/v1/site` | Public | Public site and contact details |
+| GET | `/api/v1/projects` | Public | Published projects |
+| GET | `/api/v1/projects/{slug}` | Public | One published project |
+| GET | `/api/v1/admin/projects` | CMS Basic Auth | All projects, including drafts |
+| POST | `/api/v1/admin/projects` | CMS Basic Auth | Create a draft project |
+| GET | `/api/v1/admin/projects/{slug}` | CMS Basic Auth | Read a project or draft |
+| PATCH | `/api/v1/admin/projects/{slug}` | CMS Basic Auth | Update project fields |
+| DELETE | `/api/v1/admin/projects/{slug}` | CMS Basic Auth | Delete a project |
+
+CMS API requests use HTTP Basic Auth with `CMS_USERNAME` and `CMS_PASSWORD`. Create requests require a JSON `title`; new projects default to unpublished drafts. Slugs are unique. Errors use HTTP status codes and a JSON `error.code` / `error.message` object. The collection walks through creating, reading, updating, and deleting a sample draft. Do not publish the CMS password in Postman exports or screenshots.
+
+For a hosted Postman run, set `baseUrl` to `https://kevin-librero-portfolio.vercel.app`. Hosted API reads and writes require the Vercel Supabase environment variables and database access to be configured; local Postman requests use `data/content.json`.
+
 ## Supabase-backed Vercel deployment
 
 The site runs as a PHP container with FrankenPHP and uses Supabase REST/Storage APIs for persistent content and images. This keeps application code in PHP and the interface in CSS. Vercel's current PHP deployment guidance uses Docker containers rather than its archived community PHP adapter.

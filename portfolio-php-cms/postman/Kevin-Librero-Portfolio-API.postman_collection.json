@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Kevin Librero Portfolio API",
+    "description": "Postman requests for the PHP portfolio API. Public routes are read-only. CMS project routes use HTTP Basic Auth with the CMS username and password. The demo project is created as an unpublished draft.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "noauth" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000", "type": "string" },
+    { "key": "adminUsername", "value": "admin", "type": "string" },
+    { "key": "adminPassword", "value": "", "type": "string" },
+    { "key": "projectSlug", "value": "logiflow", "type": "string" },
+    { "key": "demoSlug", "value": "postman-demo-project", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Public API",
+      "item": [
+        {
+          "name": "Health and storage status",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/health", "description": "Returns API version and whether the configured content storage is reachable." }
+        },
+        {
+          "name": "List published projects",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/projects", "description": "Returns published projects only; featured projects are first." }
+        },
+        {
+          "name": "Get one published project",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/projects/{{projectSlug}}", "description": "Change projectSlug in collection variables to logiflow, rekord, or ecozone-biometric-system." }
+        },
+        {
+          "name": "Get public site details",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/site", "description": "Returns the public About, contact, portrait, and metadata fields." }
+        }
+      ]
+    },
+    {
+      "name": "CMS project API (Basic Auth)",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "{{adminUsername}}", "type": "string" },
+          { "key": "password", "value": "{{adminPassword}}", "type": "string" }
+        ]
+      },
+      "description": "Enter the CMS login credentials in collection variables. Run Create draft, Get draft, Update draft, then Delete draft. Re-delete the demo project before running Create draft again.",
+      "item": [
+        {
+          "name": "List all projects including drafts",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/admin/projects" }
+        },
+        {
+          "name": "Create draft project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Demo Project\",\n  \"slug\": \"{{demoSlug}}\",\n  \"summary\": \"A draft created to demonstrate the portfolio API.\",\n  \"description\": \"This is a sample draft project created from Postman.\",\n  \"category\": \"API demo\",\n  \"featured\": false,\n  \"published\": false,\n  \"sourceUrls\": []\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/admin/projects"
+          }
+        },
+        {
+          "name": "Get demo draft",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/v1/admin/projects/{{demoSlug}}" }
+        },
+        {
+          "name": "Update demo draft",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary\": \"Updated from Postman.\",\n  \"published\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/admin/projects/{{demoSlug}}"
+          }
+        },
+        {
+          "name": "Delete demo draft",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/v1/admin/projects/{{demoSlug}}", "description": "Deletes only the Postman demo draft. Do not change demoSlug to one of your real projects." }
+        }
+      ]
+    }
+  ]
+}

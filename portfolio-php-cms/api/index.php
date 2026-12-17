@@ -213,8 +213,10 @@ function render_admin(array $content, string $tab, ?string $selectedId, string $
     echo '</section></main></body></html>';
 }
 
+require_once __DIR__ . '/rest.php';
 local_env();
 $route = current_page('home');
+if (str_starts_with(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/', '/api/v1')) portfolio_api_dispatch();
 $notice = (string)($_GET['notice'] ?? '');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string)($_POST['action'] ?? '');

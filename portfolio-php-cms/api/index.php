@@ -26,7 +26,7 @@ function local_env(): void {
 }
 
 function h(mixed $value): string { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
-function redirect_to(string $url): never { header('Location: ' . $url, true, 303); exit; }
+function redirect_to(string $url): void { header('Location: ' . $url, true, 303); exit; }
 function remote_mode(): bool { return env_value('VERCEL') !== ''; }
 
 function starter_content(): array {

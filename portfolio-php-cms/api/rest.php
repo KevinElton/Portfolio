@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function portfolio_api_send(int $status, array $body, bool $private = false): never {
+function portfolio_api_send(int $status, array $body, bool $private = false): void {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
@@ -10,7 +10,7 @@ function portfolio_api_send(int $status, array $body, bool $private = false): ne
     exit;
 }
 
-function portfolio_api_error(int $status, string $code, string $message, bool $private = false): never {
+function portfolio_api_error(int $status, string $code, string $message, bool $private = false): void {
     portfolio_api_send($status, ['success'=>false, 'error'=>['code'=>$code, 'message'=>$message]], $private);
 }
 
@@ -38,6 +38,7 @@ function portfolio_api_body(): array {
     if ($length > 65536) portfolio_api_error(413, 'payload_too_large', 'JSON request body must be 64 KB or smaller.', true);
     $raw = file_get_contents('php://input');
     if ($raw === false || trim($raw) === '') portfolio_api_error(400, 'invalid_json', 'Send a JSON request body.', true);
+    if (strlen($raw) > 65536) portfolio_api_error(413, 'payload_too_large', 'JSON request body must be 64 KB or smaller.', true);
     $decoded = json_decode($raw, true);
     if (!is_array($decoded) || json_last_error() !== JSON_ERROR_NONE) portfolio_api_error(400, 'invalid_json', 'Request body must be a valid JSON object.', true);
     return $decoded;
@@ -84,8 +85,11 @@ function portfolio_api_validate_project(array $input, ?array $existing = null): 
         if (count($input['sourceUrls']) > 20) portfolio_api_error(422, 'validation_error', 'sourceUrls may contain at most 20 URLs.', true);
         $project['sourceUrls'] = [];
         foreach ($input['sourceUrls'] as $url) {
-            if (!is_string($url) || portfolio_api_url_or_empty($url, 'sourceUrls') === '') portfolio_api_error(422, 'validation_error', 'Each sourceUrls entry must be an HTTP or HTTPS URL.', true);
-            $project['sourceUrls'][] = trim($url);
+            if (!is_string($url)) portfolio_api_error(422, 'validation_error', 'Each sourceUrls entry must be an HTTP or HTTPS URL.', true);
+            $validatedUrl = portfolio_api_url_or_empty($url, 'sourceUrls');
+            $parts = parse_url($validatedUrl);
+            if (!is_array($parts) || !in_array(strtolower((string)($parts['scheme'] ?? '')), ['http','https'], true)) portfolio_api_error(422, 'validation_error', 'Each sourceUrls entry must be an HTTP or HTTPS URL.', true);
+            $project['sourceUrls'][] = $validatedUrl;
         }
     }
     return $project;
@@ -105,7 +109,7 @@ function portfolio_api_public_project(array $project): array {
     return $result;
 }
 
-function portfolio_api_dispatch(): never {
+function portfolio_api_dispatch(): void {
     $path = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/';
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     $path = rtrim($path, '/') ?: '/';

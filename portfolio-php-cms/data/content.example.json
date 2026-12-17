@@ -1,0 +1,75 @@
+{
+  "site": {
+    "name": "Kevin Librero",
+    "metaTitle": "Kevin Librero — Selected Work",
+    "metaDescription": "Selected digital projects by Kevin Librero.",
+    "eyebrow": "Independent portfolio · Selected work",
+    "headline": "Digital work,\nmade with intent.",
+    "intro": "A collection of systems and experiences built to make everyday work flow better.",
+    "email": "standin.kevin30@gmail.com",
+    "location": "",
+    "portrait": "/uploads/kevin-librero.jpg",
+    "portraitAlt": "Formal portrait of Kevin Librero",
+    "about": "I’m Kevin Librero. This portfolio is a home for selected digital projects and the ideas behind them.",
+    "socials": [],
+    "phone": "09950359966"
+  },
+  "projects": [
+    {
+      "id": "logiflow",
+      "title": "LogiFlow",
+      "slug": "logiflow",
+      "summary": "Enterprise logistics workflows for inbound inventory, wholesale orders, warehouse picking, dispatch, and reconciliation.",
+      "description": "LogiFlow is an enterprise logistics management system focused on wholesale distribution workflows. Project artifacts include a logistics ERP prototype, a consolidated MySQL schema, module and user documentation, and PHP backend API work. The backend scope covers inbound receiving and put-away, customers and credit orders, floor picking and staging, vehicle loading, multi-trip manifests, and reconciliation. Prototype modules present inventory, orders, dispatch, and reporting.",
+      "category": "Logistics · Enterprise system",
+      "role": "Backend developer · Phase 3",
+      "timeline": "",
+      "tools": "PHP, PDO, MySQL/MariaDB",
+      "outcomes": "Implemented backend API work covering inbound receiving and put-away, customers and credit orders, picking and staging, vehicle loading and multi-trip manifests, and reconciliation.",
+      "image": "/assets/logiflow-route-dispatch.png",
+      "imageAlt": "LogiFlow route dispatch screen with active manifests, vehicle custody, stop progress, collectible COD, and a route map.",
+      "link": "",
+      "sourceUrls": [],
+      "featured": true,
+      "published": true
+    },
+    {
+      "category": "Small-business app · Prototype",
+      "featured": false,
+      "image": "/assets/rekord-dashboard.png",
+      "role": "",
+      "link": "",
+      "slug": "rekord",
+      "timeline": "",
+      "title": "Rekord",
+      "outcomes": "A working phone-first prototype with local data persistence and sales, inventory, utang, and reporting flows.",
+      "summary": "Phone-first sari-sari store sales, inventory, and customer-credit prototype.",
+      "published": true,
+      "imageAlt": "Rekord app dashboard showing sales, cash collected, outstanding utang, and store navigation.",
+      "id": "rekord",
+      "description": "Rekord is an Android-first prototype for sari-sari store record-keeping. It supports cash and credit sales (utang), stock deductions and restocking, repayment logging, transaction history, gross-profit reports, CSV export, and JSON snapshots. The browser prototype saves records on the device; it has no account or cloud sync.",
+      "tools": "HTML, CSS, JavaScript",
+      "sourceUrls": []
+    },
+    {
+      "summary": "An Ecozone system for a biometric fingerprint scanner.",
+      "imageAlt": "Screenshot of the Ecozone fingerprint attendance scanner interface with a clock, fingerprint reader prompt, and employee registration button.",
+      "category": "Biometrics · System",
+      "tools": "",
+      "slug": "ecozone-biometric-system",
+      "published": true,
+      "role": "",
+      "image": "/assets/ecozone-fingerprint-attendance.png",
+      "featured": false,
+      "title": "Ecozone Biometric System",
+      "link": "https://github.com/KevinElton/ECO-Project-Kevin",
+      "id": "ecozone-biometric-system",
+      "description": "A system project involving an Ecozone and a biometric fingerprint scanner. Further implementation details are not documented yet.",
+      "timeline": "",
+      "sourceUrls": [
+        "https://github.com/KevinElton/ECO-Project-Kevin"
+      ],
+      "outcomes": ""
+    }
+  ]
+}

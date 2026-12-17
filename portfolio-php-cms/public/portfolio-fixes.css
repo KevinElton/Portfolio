@@ -1,0 +1,25 @@
+.project-art.has-image{background:#f7f5f0}
+.project-art-image{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;object-position:center}
+.sidebar-logo{display:flex;align-items:baseline;justify-content:center;padding-top:7px;white-space:nowrap;line-height:1}
+.sidebar-logo span{display:inline}
+.php-form input[type=file]{display:block;width:100%;min-height:48px;margin-top:9px;padding:7px;border:1px solid var(--line-strong);border-radius:5px;background:#0a1927;color:var(--muted);font:10px var(--mono)}
+.php-form input[type=file]::file-selector-button{min-height:32px;margin-right:12px;padding:0 12px;border:0;border-radius:3px;background:var(--blue);color:var(--navy);font:700 9px var(--mono);cursor:pointer;transition:background .2s ease}
+.php-form input[type=file]::file-selector-button:hover{background:#b0def0}
+.logout-confirm{margin:0}
+.logout-confirm>summary{list-style:none;cursor:pointer}
+.logout-confirm>summary::-webkit-details-marker{display:none}
+.logout-confirm[open] .logout-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:rgba(3,12,20,.76);backdrop-filter:blur(8px)}
+.logout-dialog{position:relative;width:min(440px,100%);padding:34px;border:1px solid var(--line-strong);border-radius:12px;background:var(--navy-2);box-shadow:0 28px 90px rgba(0,0,0,.45);animation:logout-modal-in .22s ease-out both}
+.logout-icon{width:46px;height:46px;margin-bottom:20px;display:grid;place-items:center;border:1px solid rgba(213,196,155,.45);border-radius:12px;color:var(--accent-2);font-size:1.25rem}
+.logout-dialog h2{margin:15px 0 8px;color:var(--ink);font-size:2rem;line-height:1.1;letter-spacing:-.06em}
+.logout-dialog>p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:27px}
+.logout-cancel,.logout-confirm-button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;border:1px solid var(--line-strong);border-radius:5px;color:var(--ink);font:700 9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.logout-cancel:hover{border-color:var(--accent);color:var(--accent)}
+.logout-actions form{margin:0}
+.logout-confirm-button{width:100%;border-color:var(--accent-2);background:var(--accent-2);color:var(--navy);cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.logout-confirm-button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.logout-confirm-button span{font-size:1rem}
+@keyframes logout-modal-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.logout-dialog{padding:26px 21px}.logout-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.logout-dialog{animation:none}}

@@ -1,0 +1,7 @@
+.env
+data/content.json
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/kevin-librero.jpg
+
+.vercel
